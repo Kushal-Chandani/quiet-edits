@@ -1,8 +1,9 @@
-"""Check the commitment and match lists, and report what a person has reviewed.
+"""Check the commitment and match lists, and report what has been reviewed.
 
 Run:  python -m quiet_edits.matches
 
 The matches are suggestions. Only a person fills in the last five columns.
+The AI's own second reading is kept apart, in data/ai_review.csv.
 """
 
 import re
@@ -21,6 +22,11 @@ MATCH_COLUMNS = [
     "match_id", "pair_id", "from_commitments", "to_commitments",
     "confidence", "reason", "compare_with", *HUMAN_COLUMNS,
 ]
+AI_REVIEW_COLUMNS = [
+    "match_id", "pair_id", "result", "to_before", "to_after", "reason",
+    "reviewed_by", "reviewed_on",
+]
+AI_RESULTS = {"kept", "changed", "merged", "added"}
 CONFIDENCE = {"sure", "check"}
 DECISIONS = {"", "agree", "change", "not a commitment"}
 MAX_WORDS = 25
@@ -138,6 +144,30 @@ def check_review(row, document_of, pair):
     return problems
 
 
+def check_ai_review(reviews, matches):
+    """Return problems with the record of the AI's second reading."""
+    problems, seen = [], set()
+    current = {row["match_id"]: row for row in matches}
+    for row in reviews:
+        name, result = row["match_id"], row["result"]
+        if name in seen:
+            problems.append(f"{name}: reviewed twice in ai_review.csv")
+        seen.add(name)
+        if result not in AI_RESULTS:
+            problems.append(f"{name}: unknown result {result} in ai_review.csv")
+        if (result == "merged") == (name in current):
+            problems.append(f"{name}: ai_review.csv and matches.csv disagree on whether it exists")
+        elif name in current and row["to_after"] != current[name]["to_commitments"]:
+            problems.append(f"{name}: to_after differs from matches.csv")
+        if (result in ("changed", "merged")) != (row["to_before"] != row["to_after"]) \
+                and result != "added":
+            problems.append(f"{name}: result {result} does not fit the partners before and after")
+        if not (row["reason"] and row["reviewed_by"] and row["reviewed_on"]):
+            problems.append(f"{name}: reason, reviewer or date is missing in ai_review.csv")
+    problems += [f"{name}: missing from ai_review.csv" for name in current if name not in seen]
+    return problems
+
+
 def count_reviewed(matches):
     """Return {pair_id: (reviewed, total, marked check)}."""
     counts = {}
@@ -161,6 +191,7 @@ def load_all():
 def main():
     try:
         commitments, matches, pairs, texts = load_all()
+        reviews = read_csv(DATA / "ai_review.csv", AI_REVIEW_COLUMNS)
     except FileNotFoundError as error:
         print(f"Missing file: {error.filename}")
         print("Run: python -m quiet_edits.fetch, then python -m quiet_edits.extract")
@@ -170,12 +201,13 @@ def main():
         return 1
     problems = check_commitments(commitments, texts)
     problems += check_matches(matches, commitments, pairs, texts)
+    problems += check_ai_review(reviews, matches)
     for problem in problems:
         print("PROBLEM:", problem)
     print(f"{len(commitments)} commitments, {len(matches)} matches, {len(problems)} problems")
     for pair_id, (done, total, check) in count_reviewed(matches).items():
-        print(f"{pair_id}: {done} of {total} matches reviewed by a person "
-              f"({check} marked check)")
+        print(f"{pair_id}: {total} matches, {check} uncertain after the AI's second reading, "
+              f"{done} reviewed by a person")
     return 1 if problems else 0
 
 

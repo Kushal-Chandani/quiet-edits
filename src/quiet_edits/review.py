@@ -69,7 +69,8 @@ def show_match(row, pair, commitments, texts):
         for value, title in (("agree", "Agree"), ("change", "Change"),
                              ("not a commitment", "Not a commitment")))
     return (
-        f'<article id="{name}" data-date="{escape(row["checked_on"])}" '
+        f'<article id="{name}" data-match="{escape(row["from_commitments"])}&gt;'
+        f'{escape(row["to_commitments"])}" data-date="{escape(row["checked_on"])}" '
         f'data-by="{escape(row["checked_by"])}">'
         f'<h2>{name}</h2><p>{label}. {escape(row["reason"])}</p><div class="sides">'
         + show_side(before, commitments, texts, f'Earlier: {pair["from_document"]}')
@@ -91,7 +92,8 @@ def unlisted_sentences(text, commitments, document_id):
 
 
 def build_page(pair, matches, commitments, texts):
-    """Return the whole review page for one pair."""
+    """Return the whole review page for one pair, uncertain matches first."""
+    matches = sorted(matches, key=lambda row: row["confidence"] != "check")
     lists, unlisted = [], []
     for document_id in (pair["from_document"], pair["to_document"]):
         rows = [row for row in commitments.values() if row["document_id"] == document_id]

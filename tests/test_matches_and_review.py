@@ -109,6 +109,45 @@ def test_good_reviews_are_accepted(review_columns, rows, commitments, texts):
     assert problems(rows, commitments, texts) == []
 
 
+def reading(name, result, before, after, **more):
+    return {"match_id": name, "pair_id": "x", "result": result, "to_before": before, "to_after": after,
+            "reason": "r", "reviewed_by": "ai", "reviewed_on": "2027-01-01", **more}
+
+
+@pytest.fixture
+def readings():
+    return [reading("m1", "changed", "b2", "b1"), reading("m2", "kept", "", ""), reading("m3", "merged", "b1", "")]
+
+
+def test_good_ai_review_has_no_problems(readings, rows):
+    assert matches.check_ai_review(readings, rows) == []
+
+
+@pytest.mark.parametrize("change, expected", [
+    ({"result": "perfect"}, "unknown result"),
+    ({"result": "kept"}, "does not fit"),
+    ({"to_before": "b1"}, "does not fit"),
+    ({"result": "merged"}, "disagree on whether it exists"),
+    ({"match_id": "m9"}, "disagree on whether it exists"),
+    ({"match_id": "m9"}, "m1: missing from"),
+    ({"match_id": "m2"}, "reviewed twice"),
+    ({"to_after": "b3"}, "to_after differs"),
+    ({"reason": ""}, "is missing"),
+    ({"reviewed_by": ""}, "is missing"),
+])
+def test_bad_ai_review_is_reported(change, expected, readings, rows):
+    readings[0].update(change)
+    assert any(expected in p for p in matches.check_ai_review(readings, rows))
+
+
+def test_real_ai_review_fits_and_leaves_the_human_columns_alone():
+    rows = read_csv(DATA / "matches.csv", matches.MATCH_COLUMNS)
+    reviews = read_csv(DATA / "ai_review.csv", matches.AI_REVIEW_COLUMNS)
+    assert matches.check_ai_review(reviews, rows) == []
+    readers = {row["reviewed_by"] for row in reviews}
+    assert not readers & {row["checked_by"] for row in rows}
+
+
 def test_excerpt_starts_where_asked_and_is_cut():
     assert matches.make_excerpt("1. We will test.") == "We will test."
     assert matches.make_excerpt("Because of this, we will test.", "we will") == "we will test."
@@ -126,6 +165,13 @@ def test_page_shows_both_sides_and_escapes_document_text(rows, commitments, text
     assert "No partner found" in page
     assert page.count("<article") == 2
     assert " checked>" not in page  # nothing is decided for the reviewer
+    assert 'data-match="a1&gt;b1"' in page
+
+
+def test_uncertain_matches_come_first(rows, commitments, texts):
+    rows[0]["confidence"] = "sure"
+    page = review.build_page(PAIR, rows, {row["commitment_id"]: row for row in commitments}, texts)
+    assert page.index('id="m2"') < page.index('id="m1"')
 
 
 def test_promises_not_on_the_list_are_found(commitments, texts):
