@@ -31,4 +31,6 @@ Linked and cited only; no content reused.
 - Future of Life Institute, AI Safety Index, Winter 2026: https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf
 - Concordia AI, framework pages: https://concordia-ai.com/research/
 
+The code reads PDFs with [pdfplumber](https://github.com/jsvine/pdfplumber) (MIT licence).
+
 Archive copies are from the Internet Archive's Wayback Machine.
