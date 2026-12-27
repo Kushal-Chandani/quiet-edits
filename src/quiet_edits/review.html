@@ -24,7 +24,8 @@
 <body>
 <h1>Review matches: $pair_id</h1>
 <p>For each match, decide whether the two passages are about <strong>the same commitment</strong>.
-Do not judge here whether the change is good, bad or important.</p>
+Do not judge here whether the change is good, bad or important.
+An AI has read every match twice. The ones it is still unsure about come first.</p>
 <ul>
   <li><strong>Agree</strong>: the match is right. If one side says "No partner found", you agree that none exists.</li>
   <li><strong>Change</strong>: the partner is wrong. Write the right id (from the lists at the bottom), or <code>none</code>.</li>
@@ -46,7 +47,7 @@ $lists
 $unlisted
 <script>
 const pair = "$pair_id";
-const key = "quiet-edits-review-" + pair;
+const key = "quiet-edits-review-2-" + pair;  // 2: progress also remembers which match it belongs to
 const nameBox = document.getElementById("name");
 const cards = [...document.querySelectorAll("article")];
 
@@ -56,7 +57,8 @@ function read(card) {
            corrected_to: card.querySelector(".corrected").value.trim(),
            notes: card.querySelector(".notes").value.trim(),
            checked_on: card.dataset.date || "",
-           checked_by: card.dataset.by || "" };
+           checked_by: card.dataset.by || "",
+           match: card.dataset.match };
 }
 function fill(card, row) {
   for (const radio of card.querySelectorAll("input[type=radio]")) radio.checked = radio.value === row.decision;
@@ -84,7 +86,10 @@ try {
   const saved = JSON.parse(localStorage.getItem(key) || "null");
   if (saved) {
     nameBox.value = saved.name;
-    for (const card of cards) if (saved.rows[card.id]) fill(card, saved.rows[card.id]);
+    for (const card of cards) {
+      const row = saved.rows[card.id];
+      if (row && row.match === card.dataset.match) fill(card, row);  // skip it if the match has changed since
+    }
   }
 } catch { /* start with an empty form */ }
 refresh();

@@ -4,7 +4,7 @@ Tracks how AI companies' safety commitments change between versions, and whether
 
 **Question:** when a company changes a safety commitment, could a person reading only its public announcement learn what changed, and in which direction?
 
-**Status:** the sources are collected. For the three core comparisons, commitments and matches have been proposed with AI help and are waiting for a person to check them. Nothing has been coded yet, so there are no findings.
+**Status:** the sources are collected. For the three core comparisons, an AI has proposed commitments and matches and then read them all a second time. No person has confirmed them yet. Nothing has been coded, so there are no findings.
 
 ## What is covered
 
@@ -51,13 +51,13 @@ python -m pytest
 
 ## Check the matches
 
-A match says "this commitment in the earlier version corresponds to that one in the later version". A person must confirm each one before coding starts.
+A match says "this commitment in the earlier version corresponds to that one in the later version". An AI proposed them and read them twice, but a person has not confirmed them. The AI is still unsure about 57 of the 218, and the page shows those first.
 
 1. Run `python -m quiet_edits.extract`. It reads the PDFs and numbers every sentence, so `p07-s03` means PDF page 7, third sentence.
 2. Run `python -m quiet_edits.review`. It writes one page per comparison into `raw/review/`.
 3. Open a page in your browser, for example `raw/review/gdm-v2.0-v3.0.html`. Choose **Agree**, **Change** or **Not a commitment** for each match. The browser remembers your progress.
 4. Click **Download my review**, then save it with `python -m quiet_edits.review "path/to/review-gdm-v2.0-v3.0.csv"`.
-5. Run `python -m quiet_edits.matches`. It checks both lists and shows how many matches a person has reviewed.
+5. Run `python -m quiet_edits.matches`. It checks the lists and shows how many matches a person has reviewed.
 
 The review pages contain long passages from the documents. Keep them on your computer.
 
@@ -67,7 +67,7 @@ This project builds on Louis Yiven Zhu's paper *Silent Revision*, which first me
 
 ## Use of AI
 
-Claude, an AI model made by Anthropic, helps write the code, collect sources and propose commitments and matches. Anthropic is one of the companies studied. Only people decide the final labels, and coders see no AI suggestions. Project decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+Claude, an AI model made by Anthropic, helps write the code, collect sources, propose commitments and matches, and reread them. [data/ai_review.csv](data/ai_review.csv) records that second reading. Anthropic is one of the companies studied. Only people decide the final labels, and coders see no AI suggestions. Project decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Licence
 

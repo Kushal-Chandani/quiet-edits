@@ -69,14 +69,28 @@ Raised footnote numbers appear as ¹²³ in excerpts.
 | `match_id`, `pair_id` | The match and its comparison |
 | `from_commitments` | Earlier commitment. Empty if nothing similar was found in the earlier version |
 | `to_commitments` | Later commitment or commitments. Empty if nothing similar was found in the later version |
-| `confidence` | `sure`, or `check` if the proposal is uncertain |
-| `reason` | Why they were matched, or what is uncertain |
+| `confidence` | `sure`, or `check` if it was still uncertain after the AI's second reading |
+| `reason` | Why they were matched, or what is uncertain. It describes the match, not a finding |
 | `compare_with` | Other sentences worth reading before deciding. They are in the later document, or in the earlier one if `from_commitments` is empty |
 | `decision` | **Person only.** `agree`, `change` or `not a commitment` |
 | `corrected_to` | **Person only.** For `change`: the right id or ids, or `none` |
 | `checked_by`, `checked_on`, `notes` | **Person only** |
 
 A match is not a finding. An empty side means only that no partner was proposed.
+
+Numbers missing from `match_id` belong to matches that the second reading merged into others.
+
+## ai_review.csv: the AI's second reading
+
+The same AI that proposed the matches read them all again. This is not an independent check, and it does not replace a person's review.
+
+| Column | Meaning |
+|---|---|
+| `match_id`, `pair_id` | The match and its comparison |
+| `result` | `kept`, `changed` (other partners), `merged` (now part of another match) or `added` |
+| `to_before`, `to_after` | The later commitments before and after the reading |
+| `reason` | Why |
+| `reviewed_by`, `reviewed_on` | The AI model and the date |
 
 ## text_fixes.csv: corrections to extracted text
 
