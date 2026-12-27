@@ -1,0 +1,39 @@
+company,country,status,evidence_url,checked_on,notes
+OpenAI,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Google DeepMind,United Kingdom,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Anthropic,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Meta,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Microsoft,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Amazon,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+xAI,United States,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+Naver,South Korea,compared,https://metr.org/fsp,2026-12-27,Two or more published versions. See pairs.csv.
+DeepSeek,China,one_version,https://web.archive.org/web/20261203151014/https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf,2026-12-27,"First policy found, December 2026. No earlier version to compare. Kept as a baseline."
+NVIDIA,United States,one_version,https://metr.org/fsp,2026-12-27,One version. Kept as a baseline.
+Cohere,Canada,one_version,https://metr.org/fsp,2026-12-27,One version. Kept as a baseline.
+G42,United Arab Emirates,one_version,https://metr.org/fsp,2026-12-27,"One version, February 2025, according to METR. File not yet collected."
+Magic,United States,one_version,https://metr.org/fsp,2026-12-27,"One version, July 2024, according to METR. Its page was not available on the retrieval date."
+Shanghai AI Laboratory,China,guideline_for_others,https://concordia-ai.com/research/frontier-ai-risk-management-framework-2-0/,2026-12-27,"Versions 1.0, 1.5 and 2.0, with Concordia AI. It calls itself a guideline for AI developers in general, so our codebook excludes it."
+Zhipu (Z.ai),China,guideline_for_others,https://concordia-ai.com/research/frontier-open-weight-ai-risk-management-framework/,2026-12-27,Co-wrote a guideline for open-weight developers. The December 2026 AI Safety Index says it is not a company-specific commitment.
+Tencent,China,other_document,https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf,2026-12-27,"The December 2026 AI Safety Index cites its 2025 ESG report, which has no frontier-risk categories, and asks for a public safety framework."
+Alibaba (Qwen),China,not_found,https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf,2026-12-27,The December 2026 AI Safety Index asks it to set out risk tolerances in a public safety framework.
+Moonshot AI (Kimi),China,not_found,https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf,2026-12-27,The December 2026 AI Safety Index marks it down for having no meaningfully detailed public framework.
+ByteDance,China,not_found,https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks,2026-12-27,Not listed by METR; Vorp Labs reported none on 2026-10-24.
+MiniMax,China,not_found,https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks,2026-12-27,Not listed by METR; Vorp Labs reported none on 2026-10-24.
+01.AI,China,not_found,https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks,2026-12-27,Not listed by METR; Vorp Labs reported none on 2026-10-24.
+Baidu,China,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Huawei,China,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+SenseTime,China,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+StepFun,China,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Mistral AI,France,not_public,https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf,2026-12-27,The December 2026 AI Safety Index says it shares a framework with the EU AI Office and asks it to publish a version.
+Samsung Electronics,South Korea,other_document,https://samsung.com/global/sustainability/policy-file/AZTUlveqAMoALYMV/Samsung_Electronics_AI_Safety_Framework_en.pdf,2026-12-27,A five-page AI Safety Framework for consumer devices. Vorp Labs says it sets no frontier capability thresholds.
+IBM,United States,other_document,https://newsroom.ibm.com/blog-trustworthy-ai-at-scale-ibms-ai-safety-and-governance-framework,2026-12-27,A 2025 post on AI governance. Vorp Labs says it sets no capability thresholds.
+LG AI Research,South Korea,other_document,https://www.lgresearch.ai/news/view?seq=630,2026-12-27,Publishes an AI ethics accountability report. Known from a web search; not opened by this project.
+Inflection AI,United States,not_found,https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks,2026-12-27,Not listed by METR; Vorp Labs reported none on 2026-10-24.
+Technology Innovation Institute,United Arab Emirates,not_found,https://vorplabs.com/ai-regulatory-updates/frontier-ai-frameworks,2026-12-27,Not listed by METR; Vorp Labs reported none on 2026-10-24.
+Apple,United States,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Perplexity,United States,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Safe Superintelligence,United States,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Thinking Machines Lab,United States,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Kakao,South Korea,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+SK Telecom,South Korea,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.
+Upstage,South Korea,not_found,https://metr.org/fsp,2026-12-27,Not listed by METR. One combined web search found none. The company website was not checked.

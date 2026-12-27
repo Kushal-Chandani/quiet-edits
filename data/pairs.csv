@@ -1,0 +1,11 @@
+pair_id,company,from_document,to_document,set,notes
+openai-beta-v2,OpenAI,openai-pf-beta,openai-pf-v2,core,
+gdm-v2.0-v3.0,Google DeepMind,gdm-fsf-v2.0,gdm-fsf-v3.0,core,
+anthropic-v2.2-v3.0,Anthropic,anthropic-rsp-v2.2,anthropic-rsp-v3.0,core,
+meta-v1.1-v2,Meta,meta-faf-v1.1,meta-aasf-v2,extended,
+meta-v2-v2.1,Meta,meta-aasf-v2,meta-mssf-v2.1,extended,Not in the Silent Revision corpus.
+microsoft-v1-2026,Microsoft,microsoft-fgf-v1,microsoft-fgf-2026-02,extended,
+amazon-2025-2026,Amazon,amazon-fmsf-2025-02,amazon-fmsf-2026-09,extended,Not in the Silent Revision corpus.
+xai-aug-dec-2025,xAI,xai-rmf-2025-08,xai-faif-2025-12,extended,No account found so far. Draft versions from February 2025 are left out.
+xai-dec-2025-jun-2026,xAI,xai-faif-2025-12,xai-faif-2026-06,extended,No account found so far.
+naver-v1-v2.0,Naver,naver-asf-v1,naver-asf-v2.0,extended,The first version is a short web page.
