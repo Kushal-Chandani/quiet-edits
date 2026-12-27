@@ -7,13 +7,16 @@ name = "quiet-edits"
 version = "0.1.0"
 description = "Tracks how AI companies' safety commitments change between versions, and whether the changes were disclosed."
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["pdfplumber>=0.11"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+quiet_edits = ["*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review matches: $pair_id</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1200px; padding: 1rem; color: #1b1b1b; background: #fff; }
+  header.bar { position: sticky; top: 0; background: #fff; border-bottom: 2px solid #444; padding: .5rem 0; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  article { border: 1px solid #999; border-radius: 6px; padding: 1rem; margin: 1.5rem 0; scroll-margin-top: 5rem; }
+  article.done { border-left: 8px solid #1a7f37; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .side { background: #f5f5f5; padding: .75rem; border-radius: 4px; overflow-wrap: anywhere; }
+  .doubt, .check { background: #fff4ce; padding: .1rem .4rem; }
+  .id { font-family: monospace; color: #555; font-size: .85rem; }
+  fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+  fieldset label { margin-right: 1.25rem; }
+  input[type=text] { font: inherit; padding: .25rem; width: 100%; box-sizing: border-box; }
+  .bar input[type=text] { width: 12rem; }
+  button { font: inherit; padding: .4rem .8rem; }
+  @media (max-width: 700px) { .sides { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Review matches: $pair_id</h1>
+<p>For each match, decide whether the two passages are about <strong>the same commitment</strong>.
+Do not judge here whether the change is good, bad or important.</p>
+<ul>
+  <li><strong>Agree</strong>: the match is right. If one side says "No partner found", you agree that none exists.</li>
+  <li><strong>Change</strong>: the partner is wrong. Write the right id (from the lists at the bottom), or <code>none</code>.</li>
+  <li><strong>Not a commitment</strong>: a passage should not be on the list. Say which one in the notes.</li>
+</ul>
+<p>This page holds full passages from the companies' documents. Keep it on your computer.</p>
+<header class="bar">
+  <label>Your name or initials <input type="text" id="name" autocomplete="off"></label>
+  <span id="progress" role="status"></span>
+  <button type="button" id="next">Next unreviewed</button>
+  <button type="button" id="download">Download my review</button>
+  <span id="message" role="alert"></span>
+</header>
+<main>$matches</main>
+<h2>All commitments, for finding the right id</h2>
+$lists
+<h2>Sentences that sound like promises but are not on the list</h2>
+<p>Most are definitions, summaries or advice to others. If one is a commitment, write its number in the notes of any match.</p>
+$unlisted
+<script>
+const pair = "$pair_id";
+const key = "quiet-edits-review-" + pair;
+const nameBox = document.getElementById("name");
+const cards = [...document.querySelectorAll("article")];
+
+function read(card) {
+  const picked = card.querySelector("input[type=radio]:checked");
+  return { decision: picked ? picked.value : "",
+           corrected_to: card.querySelector(".corrected").value.trim(),
+           notes: card.querySelector(".notes").value.trim(),
+           checked_on: card.dataset.date || "",
+           checked_by: card.dataset.by || "" };
+}
+function fill(card, row) {
+  for (const radio of card.querySelectorAll("input[type=radio]")) radio.checked = radio.value === row.decision;
+  card.querySelector(".corrected").value = row.corrected_to;
+  card.querySelector(".notes").value = row.notes;
+  card.dataset.date = row.checked_on;
+  card.dataset.by = row.checked_by || "";
+}
+function refresh() {
+  let done = 0;
+  for (const card of cards) {
+    const isDone = read(card).decision !== "";
+    card.classList.toggle("done", isDone);
+    done += isDone;
+  }
+  document.getElementById("progress").textContent = done + " of " + cards.length + " reviewed";
+}
+function save() {
+  const rows = Object.fromEntries(cards.map(card => [card.id, read(card)]));
+  try { localStorage.setItem(key, JSON.stringify({ name: nameBox.value, rows })); }
+  catch { document.getElementById("message").textContent = "This browser cannot save your progress. Download before closing."; }
+  refresh();
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || "null");
+  if (saved) {
+    nameBox.value = saved.name;
+    for (const card of cards) if (saved.rows[card.id]) fill(card, saved.rows[card.id]);
+  }
+} catch { /* start with an empty form */ }
+refresh();
+
+document.addEventListener("input", event => {
+  const card = event.target.closest("article");
+  if (card) {
+    const now = new Date();
+    card.dataset.date = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+    card.dataset.by = "";
+  }
+  save();
+});
+document.getElementById("next").onclick = () => {
+  const card = cards.find(card => read(card).decision === "");
+  if (card) { card.scrollIntoView(); card.querySelector("input").focus({ preventScroll: true }); }
+};
+document.getElementById("download").onclick = () => {
+  const message = document.getElementById("message");
+  message.textContent = "";
+  const name = nameBox.value.trim();
+  const quote = text => '"' + text.replaceAll('"', '""') + '"';
+  const lines = ["match_id,decision,corrected_to,checked_by,checked_on,notes"];
+  for (const card of cards) {
+    const row = read(card);
+    const by = row.checked_by || name;
+    if (row.decision === "") {
+      if (row.corrected_to || row.notes) { message.textContent = card.id + " has notes but no decision."; return; }
+      continue;
+    }
+    if (!by) { message.textContent = "Please enter your name or initials first."; nameBox.focus(); return; }
+    if ((row.decision === "change") !== (row.corrected_to !== "")) {
+      message.textContent = card.id + ": fill in the right id only when you choose Change."; return;
+    }
+    lines.push([card.id, row.decision, row.corrected_to, by, row.checked_on, row.notes].map(quote).join(","));
+  }
+  if (lines.length === 1) { message.textContent = "Nothing reviewed yet."; return; }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+  link.download = "review-" + pair + ".csv";
+  link.click();
+};
+</script>
+</body>
+</html>

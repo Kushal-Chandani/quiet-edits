@@ -18,7 +18,14 @@ Choices that affect the results, with reasons. Add new ones at the end.
 11. **No comparison without two versions.** Companies with one version, or none, are listed in `data/companies.csv` with what we found. Where we have the file, it is kept as a `baseline` for future comparisons.
 12. **Guidelines for other developers are not coded.** Shanghai AI Laboratory's framework has three versions, but it advises AI developers in general. Our codebook covers only commitments a company makes about itself.
 
-*Still open: whether to code the extended set now or after the core set.*
+13. **Core pairs first.** We extract, match and code the three core pairs before the seven extended ones.
+14. **What goes on the commitment list.** One row is one practice that the company, or a named body inside it, says it will, does, aims to or may carry out. Present-tense descriptions of its own practice count.
+15. **What stays off the list.** Definitions, descriptions of risk, reasons, recommendations to other developers, changelogs, example scenarios, sample scorecards and tables of optional safeguards. Borderline rows stay on the list with a reason in `doubt`, so that a person decides.
+16. **How commitments are split and joined.** Numbered requirements are separate rows. A promise that a document repeats is one row, with the repeats in `also_at`. A capability threshold and the safeguard it triggers are one row, because the threshold is the trigger.
+17. **Matching is by subject, not by wording or strength.** One earlier commitment may match several later ones, and several earlier ones may match the same later one. Each earlier commitment appears in exactly one match.
+18. **What the AI had seen.** Claude had read the Silent Revision paper, including its examples and totals, before proposing our list. It did not open the paper's list of commitments or its coding sheets.
+19. **Text extraction.** We use pdfplumber (MIT licence) because it gave the cleanest text on the hardest pages. We compared all 883 sentences used in the lists with a second PDF reader. In 713 the letters matched exactly. In the others the second reader had dropped letters, or could not read the line endings that we correct in `data/text_fixes.csv`. One table is mixed up in our text and is not quoted: persuasion, page 10 of the OpenAI Beta.
+20. **Excerpts are at most 25 words.** The full passages stay in `raw/`, which is not published.
 
 ## Reminder
 

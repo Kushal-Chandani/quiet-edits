@@ -1,4 +1,4 @@
-# Source lists
+# Data files
 
 ## companies.csv: one row per company checked
 
@@ -45,3 +45,39 @@ An account is a place where the company describes a version.
 | `location` | Where to look on the page or in the PDF |
 
 The other columns work as in `manifest.csv`. A changelog inside a PDF has the same file and hash as that PDF. For web pages, the hash belongs to the archive copy, because live pages change often.
+
+## commitments.csv: one row per proposed commitment
+
+Proposed by AI from a full reading of each document. A person may remove or add rows.
+
+| Column | Meaning |
+|---|---|
+| `commitment_id` | Short name, such as `gdm2-12`: the twelfth in DeepMind v2.0 |
+| `document_id`, `page`, `section` | Where it is. `page` is the page of the PDF file, not the printed number |
+| `topic` | Neutral description of the subject |
+| `sentence_ids` | The exact sentences, numbered by `quiet_edits.extract` |
+| `also_at` | Other places where the document says the same thing |
+| `excerpt` | At most 25 words, copied from those sentences |
+| `doubt` | Why it may not count as a commitment. Empty if there is no doubt |
+
+Raised footnote numbers appear as ¹²³ in excerpts.
+
+## matches.csv: one row per proposed match
+
+| Column | Meaning |
+|---|---|
+| `match_id`, `pair_id` | The match and its comparison |
+| `from_commitments` | Earlier commitment. Empty if nothing similar was found in the earlier version |
+| `to_commitments` | Later commitment or commitments. Empty if nothing similar was found in the later version |
+| `confidence` | `sure`, or `check` if the proposal is uncertain |
+| `reason` | Why they were matched, or what is uncertain |
+| `compare_with` | Other sentences worth reading before deciding. They are in the later document, or in the earlier one if `from_commitments` is empty |
+| `decision` | **Person only.** `agree`, `change` or `not a commitment` |
+| `corrected_to` | **Person only.** For `change`: the right id or ids, or `none` |
+| `checked_by`, `checked_on`, `notes` | **Person only** |
+
+A match is not a finding. An empty side means only that no partner was proposed.
+
+## text_fixes.csv: corrections to extracted text
+
+The OpenAI Beta PDF stores the last character before some list items in a way that text tools cannot read. Each row gives the page, the line ending as extracted, and the ending as it appears on the page.
